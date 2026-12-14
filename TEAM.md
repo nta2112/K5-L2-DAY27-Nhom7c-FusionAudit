@@ -44,9 +44,9 @@ Việc chung: mỗi người xem ≥ 3 cờ mỗi luật trên CVAT (báo `findi
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track: track 1 (speed 0.58 m/s), track 3 (speed 0.58 m/s)
+- Xe chạy track: track 7 (speed 13.05 m/s), track 10 (speed 13.36 m/s)
+- Nhân chứng đang bất đồng (nếu có): Frame 0 chưa bất đồng; từ frame 8 `cam03` lệch calib 1.10°, từ frame 10 `track 3` lệch kích thước +25%
 
 ## Cá nhân
 
