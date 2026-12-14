@@ -21,9 +21,8 @@
 
 - Các tệp đã tạo / chạy lệnh / phụ trách trong `ket-qua/` và repo:
   - `TEAM.md`: điền đầy đủ thông tin P2 (`2A202603027`, `26ai.anhtd@vinuni.edu.vn`).
-  - `ket-qua/flags_01.csv`, `ket-qua/flags_02.csv`, `ket-qua/flags_03.csv`, `ket-qua/flags_04.csv`: kết quả chạy `scripts/fusion_checks_l2.py` trên `sequence_01..04` bằng `ket-qua/thresholds.yaml`.
-  - `ket-qua/audit_log.csv`: khởi tạo đúng chuẩn cột từ `templates/audit_log.csv` để P3 ghi nhật ký quỹ 30 lượt.
-  - `ket-qua/check_report.md`: tổng hợp 8 cờ theo luật/sequence, đánh giá `sequence_02` sạch, bằng chứng tách calibration vs đồng bộ và bảng độ lệch trung vị xe đỗ/xe chạy cho 12 cặp `sequence × camera`.
+  - `ket-qua/flags_01.csv`, `ket-qua/flags_02.csv`, `ket-qua/flags_03.csv`, `ket-qua/flags_04.csv`: kết quả chạy `scripts/fusion_checks_l2.py` trên `sequence_01..04` bằng `ket-qua/thresholds.yaml`, và đã điền `checked=yes, correct=yes` cho 2 cờ `sequence_01` theo 2 lượt P3 đã xác minh trong `ket-qua/audit_log.csv`.
+  - `ket-qua/check_report.md`: tổng hợp 8 cờ theo luật/sequence (đã cập nhật precision `1/1` cho `calib_step` và `size_drift` ở `sequence_01`), đánh giá `sequence_02` sạch (kèm đối chiếu lượt CVAT của P1), bằng chứng tách calibration vs đồng bộ và bảng độ lệch trung vị xe đỗ/xe chạy cho 12 cặp `sequence × camera`.
   - `../d27-cvat/seq03.zip`: gói task CVAT 3D (`20 frames × 3 cameras`) cho `sequence_03` đặt ngoài repo theo đúng quy định.
   - Dự kiến T4: chạy đúng 1 lần trên `data/sequence_05` sau khi có tag `lock-d27` để xuất `ket-qua/flags_holdout.csv`.
 
