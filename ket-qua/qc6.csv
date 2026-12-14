@@ -1,0 +1,5 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam03,8,khong,2,0,SNS,Rework,Hieu chinh lai calib cam03 tu frame 8-19 va sua chieu dai track 3 tu frame 10-19 (4.35m)
+sequence_02,none,none,khong,0,0,none,Release,Khong phat hien loi calib/sync/label
+sequence_03,cam05,none,co,4,0,PRC,Rework,Dong bo lai cam05 frame 0-9; sua yaw_flip track 2 (frame 6-9) va ID switch track 4-6 (frame 12)
+sequence_04,none,none,khong,2,0,LBL,Rework,Sua kich thuoc Car track 5 (l=9.50m) va xoa/kiem tra box ma track 90 (<10 pts frame 4-11)
