@@ -2,3 +2,5 @@ seq,frame,track_id,cam,reviewer,reason,finding
 sequence_01,8,3,cam03,P3,calib_step 1.10 deg tu frame 8-19 (track 3 lam moc quan sat),Loi calib that: ma tran cam_to_velo cam03 nhay ~1.10 deg tai frame 8 va giu nguyen den frame 19; cam01 cam05 khong doi
 sequence_01,10,3,,P3,size_drift 25% tu frame 10-19,Loi nhan that: xe do track 3 bi tang chieu dai l tu 4.35m (frame 0-9) len 5.44m (+25%) tu frame 10-19
 sequence_02,0,1,cam01+cam05,P1,kiem tra seq02 khong co co - nguong co qua long khong (luot lam quen T1),Khong thay loi: track 1 (xe do 0.53 m/s) cuboid khop diem LiDAR va anh tai cam01 (u~1862 canh anh) va cam05 (u~1174); track 1 khong nam trong khung cam03 (u~4048) nen khong xem duoc; seq02 0 co - nguong khong qua long
+sequence_04,0,5,,P4,size_plausible l=9.50 w=1.77 h=1.50,Loi nhan that: Car track 5 co chieu dai l=9.50m bat thuong suot frame 0-19
+sequence_04,4,90,,P4,no_support < 10 pts tu frame 4-11,Loi thieu diem LiDAR that: track 90 dung yen tai (22.0 -9.0) nhung <10 diem LiDAR trong 8 frame (4-11)

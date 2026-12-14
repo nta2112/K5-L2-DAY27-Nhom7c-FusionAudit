@@ -1,17 +1,17 @@
 # Bảng đúng/sai của bộ kiểm tra · Day 27
 
-*(Đã chạy `scripts/fusion_checks_l2.py` trên `sequence_01..04` bằng `ket-qua/thresholds.yaml`; đã cập nhật `checked/correct` cho 2 cờ `sequence_01` theo 3 lượt hiện có trong `ket-qua/audit_log.csv`, còn `sequence_03` và `sequence_04` chờ nhóm xác nhận CVAT.)*
+*(Đã chạy `scripts/fusion_checks_l2.py` trên `sequence_01..04` bằng `ket-qua/thresholds.yaml`; đã cập nhật `checked/correct` cho 4 cờ `sequence_01` và `sequence_04` theo 5 lượt hiện có trong `ket-qua/audit_log.csv`; `sequence_03` còn 4 cờ chờ xác nhận CVAT trên máy host seq03 của P2.)*
 
 | Luật | Sequence | Cờ báo | Đã xem | Đúng | Sai | Precision (đúng/đã xem) | Ghi chú |
 | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | `calib_step` | `sequence_01` | 1 | 1 | 1 | 0 | `1/1` | `cam03`, frame `8–19`, trung vị `1.10 deg` (`~19–20 px`); P3 xác minh khớp `calib_log.json` |
 | `moving_only` | `sequence_03` | 1 | 0 | 0 | 0 | *(chờ CVAT)* | `cam05`, frame `0–9`, `moving - static = 9.7 px` |
-| `size_plausible` | `sequence_04` | 1 | 0 | 0 | 0 | *(chờ CVAT)* | track `5`, frame `0–19`, `l=9.50 w=1.77 h=1.50` (`> 6.0 m`) |
+| `size_plausible` | `sequence_04` | 1 | 1 | 1 | 0 | `1/1` | track `5`, frame `0–19`, `l=9.50 w=1.77 h=1.50` (`> 6.0 m`); P4 xác minh CVAT: dài bất thường suốt frame `0–19` |
 | `size_drift` | `sequence_01` | 1 | 1 | 1 | 0 | `1/1` | track `3`, frame `10–19`, `25% vs first frames` (`l`: `4.35 m -> 5.44 m`, `size_cv=0.1111`); P3 xác minh |
 | `yaw_flip` *(trong `size_drift`)* | `sequence_03` | 1 | 0 | 0 | 0 | *(chờ CVAT)* | track `2`, frame `6–9`, góc yaw lật `-180° -> 0° -> -180°` |
 | `implied_speed` | `sequence_03` | 2 | 0 | 0 | 0 | *(chờ CVAT)* | track `4` & track `6`, frame `11–12`, `84 m/s` (nghi ID swap giữa hai xe đỗ cách nhau `8.45 m`) |
-| `no_support` | `sequence_04` | 1 | 0 | 0 | 0 | *(chờ CVAT)* | track `90`, frame `4–11`, `< 10 pts` (thực tế `0` điểm LiDAR trên mặt đường trong cả 8 frame) |
-| **Tổng** | `sequence_01..04` | **8** | **2** | **2** | **0** | `2/2` *(6 cờ chờ CVAT)* | `sequence_02` sạch (`0` cờ; P1 đã kiểm tra CVAT track `1` frame `0` khớp `cam01+cam05`) |
+| `no_support` | `sequence_04` | 1 | 1 | 1 | 0 | `1/1` | track `90`, frame `4–11`, `< 10 pts` (thực tế `0` điểm LiDAR trên mặt đường trong cả 8 frame); P4 xác minh CVAT: đứng yên tại `(22.0, -9.0)` |
+| **Tổng** | `sequence_01..04` | **8** | **4** | **4** | **0** | `4/4` *(4 cờ chờ CVAT — `sequence_03`)* | `sequence_02` sạch (`0` cờ; P1 đã kiểm tra CVAT track `1` frame `0` khớp `cam01+cam05`) |
 
 ## Sequence sạch và đánh giá độ chặt của ngưỡng
 
