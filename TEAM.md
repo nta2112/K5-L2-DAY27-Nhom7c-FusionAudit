@@ -15,7 +15,7 @@
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Đinh Trường Phong | 2A202603126 | 26ai.phongdt@vinuni.edu.vn | P1 | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
 |   2 | Trương Duy Anh | 2A202603027 | 26ai.anhtd@vinuni.edu.vn | P2 | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp; chạy holdout seq05; host seq03) |
-|   3 | An             | | | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối: giữ giờ, 5 slide, group_report; host seq01) |
+|   3 | Nguyễn Trường An |2A202603110 |26ai.annt5@vinuni.edu.vn | P3 | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối: giữ giờ, 5 slide, group_report; host seq01) |
 |   4 | Việt Anh       | | | P4 | Trưởng QC (`qc6.csv`, `decision.md`, kiểm mỗi nhận định có một con số; host seq04) |
 
 *(Mỗi thành viên tự điền MSSV + Email của mình. Phong host seq02.)*
