@@ -16,8 +16,8 @@
   - `yaw_jump_deg: 120`: `40/41` track là `0.0°`, tách rõ `seq03 track 2` bị lật `180.0°` và tránh báo giả khi xe rẽ.
   - `v_max_car_ms: 40`: tốc độ bước bình thường tối đa `14.1 m/s`, tách rõ `ID swap` `84.5 m/s` ở `seq03 track 4 & 6`.
   - `calib_min_frames: 3` & `no_support_frames: 3`: lọc nhiễu 1–2 frame (0.1–0.2 s), vẫn bắt `calib_step` (12 frame), `moving_only` (10 frame) và `seq04 track 90` mất điểm 8 frame.
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): *[Điền sau khi cùng nhóm xem CVAT ở T3 và ghi `audit_log.csv`]*
-- Một lần đổi ý khi thấy số liệu mới: *[Điền nếu có thay đổi trong buổi, hoặc ghi nhận việc chọn `v_max_car_ms: 40` / `moving_speed_ms: 2.0` sau khi kiểm tra phân bố bước nhảy vận tốc từ `14.1 m/s` vs `84.5 m/s`]*
+- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): `sequence_02`, frame `0`, `track_id=1` (xe đỗ `0.53 m/s`), `cam01` (`u≈1862`) và `cam05` (`u≈1174`) — **không có lỗi** (cuboid khớp điểm LiDAR và ảnh trên cả hai camera; `cam03` có `u≈4048` ngoài khung hình). Xác nhận `sequence_02` sạch (0 cờ) và bộ ngưỡng không bị đặt quá lỏng (ghi tại `ket-qua/audit_log.csv` dòng 4).
+- Một lần đổi ý khi thấy số liệu mới: Ban đầu định giữ nguyên ngưỡng mặc định `moving_speed_ms: 1.0` và `v_max_car_ms: 50`, nhưng sau khi xem phân bố 41 track trên `track_health_01..04.csv` (xe đỗ `<= 0.75 m/s` vs xe chạy `>= 6.77 m/s`; bước vận tốc bình thường tối đa `14.1 m/s` vs ID swap `84.5 m/s`), đã điều chỉnh thành `moving_speed_ms: 2.0` và `v_max_car_ms: 40` để đặt ngưỡng đúng giữa khoảng trống phân bố; đồng thời khi thấy `sequence_02` có 0 cờ đã nghi ngưỡng lỏng nhưng sau khi kiểm trực tiếp trên CVAT (`track 1`) và đối chiếu residual `<= 4.5 px` đã xác nhận `sequence_02` sạch và giữ nguyên ngưỡng.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: So sánh độ lệch hình chiếu giữa **xe đỗ** và **xe chạy** trên cùng camera: lệch calibration làm cả xe đỗ lẫn xe chạy lệch như nhau (theo bước nhảy từ một frame), còn lệch đồng bộ thời gian giữ xe đỗ khớp ảnh và chỉ làm xe chạy lệch tăng theo vận tốc.
 
 ## 3. Bằng chứng
@@ -26,6 +26,7 @@
   - `TEAM.md`: điền thông tin P1 (`2A202603126`, `26ai.phongdt@vinuni.edu.vn`).
   - `ket-qua/track_health_01..04.csv`: phân tích phân bố 41 track trên `sequence_01..04`.
   - `ket-qua/thresholds.yaml`: chốt toàn bộ ngưỡng kèm `# lý do:` từ số liệu thực tế.
+  - `ket-qua/audit_log.csv` (dòng 4): lượt kiểm tra `P1` trên `sequence_02`, frame `0`, `track_id=1`, `cam01+cam05` (host task `D27-NHOM7C-seq02` trên CVAT v2.85.0).
 
 ## 4. Exit ticket (3 câu)
 
