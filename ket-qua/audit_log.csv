@@ -4,3 +4,7 @@ sequence_01,10,3,,P3,size_drift 25% tu frame 10-19,Loi nhan that: xe do track 3 
 sequence_02,0,1,cam01+cam05,P1,kiem tra seq02 khong co co - nguong co qua long khong (luot lam quen T1),Khong thay loi: track 1 (xe do 0.53 m/s) cuboid khop diem LiDAR va anh tai cam01 (u~1862 canh anh) va cam05 (u~1174); track 1 khong nam trong khung cam03 (u~4048) nen khong xem duoc; seq02 0 co - nguong khong qua long
 sequence_04,0,5,,P4,size_plausible l=9.50 w=1.77 h=1.50,Loi nhan that: Car track 5 co chieu dai l=9.50m bat thuong suot frame 0-19
 sequence_04,4,90,,P4,no_support < 10 pts tu frame 4-11,Loi thieu diem LiDAR that: track 90 dung yen tai (22.0 -9.0) nhung <10 diem LiDAR trong 8 frame (4-11)
+sequence_03,0,8,cam05,P2,moving_only moving-static 9.7 px tu frame 0-9 (track 8 xe chay gan camera lam moc),Loi dong bo that: cam05 lech moving-static 9.7 px tu frame 0-9
+sequence_03,6,2,,P2,yaw_flip tu frame 6-9,Loi nhan that: track 2 lat huong 180 deg (tu -180.0 sang 0.0 deg) trong frame 6-9 roi tro lai -180.0 o frame 10
+sequence_03,12,4,,P2,implied_speed 84 m/s tai frame 11-12,Loi ID switch that: track 4 nhay tu x=23.03 len 31.48 (doi cho voi track 6) tai frame 12
+sequence_03,12,6,,P2,implied_speed 84 m/s tai frame 11-12,Loi ID switch that: track 6 nhay tu x=31.54 xuong 23.09 (doi cho voi track 4) tai frame 12
