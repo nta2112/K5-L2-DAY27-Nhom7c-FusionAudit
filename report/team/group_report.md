@@ -14,9 +14,11 @@
 
 ## 3. Kết quả sequence kiểm tra (sequence 05)
 
-Tóm tắt cờ phát hiện trong `ket-qua/flags_holdout.csv` sau tag `lock-d27`:
+Chạy **đúng một lần** sau khi tag `lock-d27` (commit `5d1a4dc`), không sửa ngưỡng. `ket-qua/flags_holdout.csv` có 3 cờ, đã kiểm chứng bằng dữ liệu nguồn (`labels.json`, `calib_log.json`):
 
-Chưa chạy holdout `sequence 05` (chờ khóa tag `lock-d27` và xuất `ket-qua/flags_holdout.csv`).
+- `calib_step` `cam01` frame `12–19`: `0.75 deg` (~`12.2 px` tại tâm ảnh với `fx = 1000`) — cả xe đỗ lẫn xe chạy đồng loạt lệch từ frame `12` → **calibration** (`SNS`).
+- `implied_speed` track `3` (`95 m/s`) và track `8` (`91 m/s`) frame `14–15`: **ID swap** — hai xe đổi làn cho nhau (track `3`: y `-6.0 → +1.8`; track `8`: y `+1.8 → -6.0`) → `LBL`.
+- Ngưỡng khóa trước **bắt được cả 3 lỗi, không sinh cờ sai**; bước nhảy calibration 8 frame vẫn qua được `calib_min_frames = 3`.
 
 ## 4. Quyết định bàn giao và điều kiện
 
@@ -26,6 +28,7 @@ Tổng hợp quyết định theo đơn vị nhỏ nhất (chi tiết trong `ket
 - `sequence_02`: **Release** (`0` cờ vi phạm).
 - `sequence_03`: **Rework** (`cam05` lệch moving-static `9.7 px`; `track 2` lật `180°`; `track 4 & 6` ID switch `84 m/s`).
 - `sequence_04`: **Rework** (`track 5` Car dài `9.50m`; `track 90` `<10` điểm LiDAR trong 8 frame).
+- `sequence_05` (holdout, tham chiếu — không có quyền sửa nhãn): `cam01` frame `12–19` **Rework** (calib `0.75°`, `SNS`); track `3` & `8` frame `14–15` **Rework** (ID swap, `LBL`).
 
 ## 5. Tổng hợp đóng góp và phần nâng cao (nếu có)
 

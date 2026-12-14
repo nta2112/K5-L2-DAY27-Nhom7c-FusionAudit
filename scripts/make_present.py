@@ -82,13 +82,14 @@ slide(c, 3, "Slide 3 · Calibration hay dong bo thoi gian?", [
 
 slide(c, 4, "Slide 4 · Ket qua sequence 05 (holdout)", [
     ("h", "Quy trinh:", ""),
-    ("b", "Tag lock-d27 chot nguong -> moi nhan day27_holdout_seq05.zip -> chay DUY NHAT 1 lan", ""),
+    ("b", "Tag lock-d27 chot nguong (commit 5d1a4dc) -> nhan day27_holdout_seq05.zip -> chay DUY NHAT 1 lan", ""),
     ("b", "Khong sua nguong, khong chay lai - flags_holdout.csv ghi nguyen ban chay", ""),
-    ("h", "Ket qua:", ""),
-    ("n", "[DIEN SAU KHI CHAY SEQ05 - so co bat duoc, camera/track/frame nao]", ""),
-    ("n", "[DIEN: co sai neu co - nguong nao qua long hoac qua chat]", ""),
+    ("h", "Ket qua: 3 co, kiem chung bang du lieu nguon (labels.json + calib_log.json):", ""),
+    ("n", "calib_step cam01 f12-19: 0.75 deg (~12.2 px) - ca xe do lan xe chay lech cung luc tu f12 => CALIBRATION", ""),
+    ("n", "implied_speed track 3 va track 8 f14-15: 95/91 m/s - ID swap that: 2 xe doi lan cho nhau (y: -6.0 <-> +1.8)", ""),
     ("h", "Danh gia:", ""),
-    ("n", "[DIEN: nguong khoa truoc do bat duoc loi holdout khong - chung to khong overfit seq 01-04]", ""),
+    ("b", "Nguong khoa truoc bat duoc ca 3 loi cua holdout - 0 co sai; calib_min_frames = 3 dung buoc nhay 8 frame", ""),
+    ("b", "ID swap o day giua 2 xe khac tinh trang seq03 (2 xe do dung yen) - nguong 40 m/s van bat dung", ""),
 ], "Nguon: ket-qua/flags_holdout.csv (diem rubric 15: bat duoc loi 9 + it co sai 4 + dung 1 lan 2)")
 
 slide(c, 5, "Slide 5 · Quyet dinh va dieu kien", [
